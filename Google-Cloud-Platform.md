@@ -44,4 +44,6 @@ Please enable billing on project #783367306383 by visiting https://console.devel
 If you enabled billing for this project recently, wait a few minutes for the action to propagate to our systems and retry.
 ```
 
-> Failed to enroll in free trial -- waiting for reply of support. No support, since no billing. Chat send to FAQ of payment profiles.
+> Failed to enroll in free trial -- individual accounts in Russia are not supported:
+
+![](https://github.com/kolhizin/bujo_poc/blob/master/forwiki/gcp_accounts.png)

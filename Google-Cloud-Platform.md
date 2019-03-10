@@ -16,6 +16,8 @@ Action log:
 8. Ran `pip install --upgrade google-cloud-vision`
 
 Note: At this point python code can complete all imports and at running fails with:
-`
-Could not automatically determine credentials. Please set GOOGLE_APPLICATION_CREDENTIALS or explicitly create credentials and re-run the application. For more information, please see https://cloud.google.com/docs/authentication/getting-started
-`
+```
+Could not automatically determine credentials.
+Please set GOOGLE_APPLICATION_CREDENTIALS or explicitly create credentials and re-run the application.
+For more information, please see https://cloud.google.com/docs/authentication/getting-started
+```

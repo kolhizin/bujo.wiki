@@ -39,5 +39,9 @@ If you enabled this API recently, wait a few minutes for the action to propagate
 
 Note: at this point python code launches and running fails with:
 ```
-403 This API method requires billing to be enabled. Please enable billing on project #783367306383 by visiting https://console.developers.google.com/billing/enable?project=783367306383 then retry. If you enabled billing for this project recently, wait a few minutes for the action to propagate to our systems and retry.
+403 This API method requires billing to be enabled.
+Please enable billing on project #783367306383 by visiting https://console.developers.google.com/billing/enable?project=783367306383 then retry.
+If you enabled billing for this project recently, wait a few minutes for the action to propagate to our systems and retry.
 ```
+
+> Failed to enroll in free trial -- waiting for reply of support (15:20 10.03.19).

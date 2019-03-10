@@ -2,6 +2,7 @@
 * https://docs.aws.amazon.com/en_us/rekognition/latest/dg/text-detecting-text-procedure.html
 * https://docs.aws.amazon.com/en_us/rekognition/latest/dg/images-bytes.html
 * https://docs.aws.amazon.com/en_us/rekognition/latest/dg/getting-started.html
+* https://us-east-2.console.aws.amazon.com/rekognition/home?region=us-east-2#/text-detection
 
 ## Action log:
 1. Create AWS Account (personal account / cc)
@@ -20,5 +21,3 @@ ftype pyautofile="C:\Anaconda3\python.exe" "%1" %*
 7. Ran sample code from https://docs.aws.amazon.com/en_us/rekognition/latest/dg/images-bytes.html
 
 **Works only with english**
-
-Online demo: https://us-east-2.console.aws.amazon.com/rekognition/home?region=us-east-2#/text-detection

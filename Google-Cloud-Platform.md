@@ -1,0 +1,8 @@
+Action log:
+1. Created project in cloud.google.com (bujo-poc)
+2. Downloaded SDK from google cloud
+3. Installed SDK (with Beta options)
+4. Run Google Cloud SDK
+5. Signed in (google redirects on page where you can choose an account and set permissions)
+6. Selected project (bujo-poc)
+7. Ran `pip install --upgrade google-cloud-storage`

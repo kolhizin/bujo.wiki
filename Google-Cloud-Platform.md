@@ -1,3 +1,7 @@
+Used manuals:
+* https://cloud.google.com/python/setup
+* https://cloud.google.com/vision/docs/quickstart-client-libraries
+
 Action log:
 1. Created project in cloud.google.com (bujo-poc)
 2. Downloaded SDK from google cloud
@@ -9,3 +13,4 @@ Action log:
 ![](https://github.com/kolhizin/bujo_poc/blob/master/forwiki/gcp_bujo_poc.png)
 
 7. Ran `pip install --upgrade google-cloud-storage`
+8. Ran `pip install --upgrade google-cloud-vision`

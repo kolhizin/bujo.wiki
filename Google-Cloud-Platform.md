@@ -15,7 +15,7 @@ Action log:
 7. Ran `pip install --upgrade google-cloud-storage`
 8. Ran `pip install --upgrade google-cloud-vision`
 
-Note: At this point python code can complete all imports and at running fails with:
+Note: at this point python code can complete all imports and at running fails with:
 ```
 Could not automatically determine credentials.
 Please set GOOGLE_APPLICATION_CREDENTIALS or explicitly create credentials and re-run the application.
@@ -26,4 +26,11 @@ For more information, please see https://cloud.google.com/docs/authentication/ge
 
 ![](https://github.com/kolhizin/bujo_poc/blob/master/forwiki/gcp_service_account.png)
 
-10. Saved private key at special location and set up environment variable *GOOGLE_APPLICATION_CREDENTIALS* pointing to this file.
+10. Saved private key at special location and set up environment variable *GOOGLE_APPLICATION_CREDENTIALS* pointing to this file. Note: jupyter-lab has to be restarted to notice new environment variable.
+
+Note: at this point python code launches and running fails with:
+```
+403 Cloud Vision API has not been used in project 783367306383 before or it is disabled.
+Enable it by visiting https://console.developers.google.com/apis/api/vision.googleapis.com/overview?project=783367306383 then retry.
+If you enabled this API recently, wait a few minutes for the action to propagate to our systems and retry.
+```

@@ -5,4 +5,7 @@ Action log:
 4. Run Google Cloud SDK
 5. Signed in (google redirects on page where you can choose an account and set permissions)
 6. Selected project (bujo-poc)
+
+![](https://github.com/kolhizin/bujo_poc/blob/master/forwiki/gcp_bujo_poc.png)
+
 7. Ran `pip install --upgrade google-cloud-storage`

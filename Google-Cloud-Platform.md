@@ -34,3 +34,10 @@ Note: at this point python code launches and running fails with:
 Enable it by visiting https://console.developers.google.com/apis/api/vision.googleapis.com/overview?project=783367306383 then retry.
 If you enabled this API recently, wait a few minutes for the action to propagate to our systems and retry.
 ```
+
+11. Enabled API by provided link.
+
+Note: at this point python code launches and running fails with:
+```
+403 This API method requires billing to be enabled. Please enable billing on project #783367306383 by visiting https://console.developers.google.com/billing/enable?project=783367306383 then retry. If you enabled billing for this project recently, wait a few minutes for the action to propagate to our systems and retry.
+```

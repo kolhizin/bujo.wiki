@@ -44,6 +44,6 @@ Please enable billing on project #783367306383 by visiting https://console.devel
 If you enabled billing for this project recently, wait a few minutes for the action to propagate to our systems and retry.
 ```
 
-> Failed to enroll in free trial -- individual accounts in Russia are not supported:
+> Failed to enroll in free trial -- individual accounts in Russia are not supported (https://cloud.google.com/billing/docs/resources/vat-overview#individual_accounts_in_russia).
 
 ![](https://github.com/kolhizin/bujo_poc/blob/master/forwiki/gcp_accounts.png)

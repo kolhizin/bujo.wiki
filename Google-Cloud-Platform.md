@@ -21,3 +21,7 @@ Could not automatically determine credentials.
 Please set GOOGLE_APPLICATION_CREDENTIALS or explicitly create credentials and re-run the application.
 For more information, please see https://cloud.google.com/docs/authentication/getting-started
 ```
+
+9. Created service account and downloaded its private key
+
+![](https://github.com/kolhizin/bujo_poc/blob/master/forwiki/gcp_service_account.png)

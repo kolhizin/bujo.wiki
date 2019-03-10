@@ -25,3 +25,5 @@ For more information, please see https://cloud.google.com/docs/authentication/ge
 9. Created service account and downloaded its private key
 
 ![](https://github.com/kolhizin/bujo_poc/blob/master/forwiki/gcp_service_account.png)
+
+10. Saved private key at special location and set up environment variable *GOOGLE_APPLICATION_CREDENTIALS* pointing to this file.

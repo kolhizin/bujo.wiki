@@ -21,4 +21,3 @@ ftype pyautofile="C:\Anaconda3\python.exe" "%1" %*
 7. Ran sample code from https://docs.aws.amazon.com/en_us/rekognition/latest/dg/images-bytes.html
 
 **Works only with english**
-<span style="color:blue">some *blue* text</span>.

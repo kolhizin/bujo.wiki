@@ -103,4 +103,14 @@ for i in ids:
 ```
 # 
 
-# Detect words (MVP #05)
+# Extract lines (MVP #05)
+## Idea
+1. Identify curve height by finding local minima around it and applying margin
+2. Create new image and with certain vertical offset copy data using curve
+
+## Code
+```
+extracted_lines = transform.extract_lines_from_image(srcr, src7, all_curves, text_line_delta, 20, height_margin=0.5)
+```
+
+# Extract words (MVP #06)

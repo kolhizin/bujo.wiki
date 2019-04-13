@@ -5,10 +5,6 @@
 3. For each angle calculate variance
 4. Select angle corresponding to maximal variance
 
-## Implementation
-Only one function is needed: `get_text_angle` from module `transform`.
-It returns list of local maximas sorted by absolute value, where for each local maxima (value, list of confidence intervals) is present
-
 ## Code
 ```
 src2 = skimage.transform.rescale(src, scale=0.05)
@@ -32,9 +28,12 @@ Need to identify approximate delta between text lines to create appropriate filt
 
 ### Third step -- identify region
 1. Iteratively find split-lines
-   1. asd
-   2. qwe
-2. qwe
+   1. Calculate Radon transform of image at current step (possibly after previous splits)
+   2. Select 2d local minimas (local minimas over offsets, that are global minimas inside specified window size)
+   3. Select best local minima (based on value, % cut and absolute cut calculated as integral by offset)
+   4. Recover true offset by using `global_offset_from_subgrid` from `local_radon`
+   5. Erase irrelevant data from image
+2. Use split-lines to erase data from original image by applying split lines
 
 ## Code
 ```
@@ -52,9 +51,46 @@ vsplits = transform.search_region_vsplit(src6, np.pi*3/8, num_angles=131,
 src7 = transform.erase_regions(src4, vsplits, dsz=4)
 ```
 
-# Find skewed lines (MVP #03)
+# Find skewed lines and optimize them (MVP #03 & #04)
 This one was the most challenging, since many tests failed.
 
-# Optimize lines by centering (MVP #04)
+## Idea
+
+### First step -- apply filters and transformations
+1. Use filters from previous section
+2. Apply local-maxima filter (1 if considered pixel is local-maxima in v-dimension, 0 otherwise)
+
+### Second step -- find support curves
+*This one is the slowest step of all*
+1. Find "most-texty" regions (i.e. where starts 1d-change)
+2. Select support points as local maximas with specified stride
+3. Extend curves both ways from specified points:
+   1. Find local angle
+      1. Calculate radon-transform
+      2. For each angle calculate sum of x-square (as proxy to variance)
+      3. Apply multiplicative regularization `np.power((reg_coef + max_ang - np.abs(angles)) / (reg_coef + max_ang), reg_power)`
+      4. Select argmax angle
+   2. Run 0.5-step and recalculate angle (as in Runge-Kutta)
+   3. Test whether reached end or continue 
+
+## Code
+```
+src8 = filters.local_maxima_v(src7, 1, text_line_delta//2, text_cutoff)*1.0
+
+curves = skew_line.create_support_curves(src8, 20, (40, 50))
+
+ires, imeta = skew_line.integrate_curves(src8, curves)
+ids = skew_line.select_line_candidates(ires, text_line_delta//2, min_value=20, minmax_ratio=0.8)
+
+all_curves = []
+for i in ids:
+    if len(imeta[i])>2:
+        tmp_j, tmp_i = skew_line.interpolate_between_curves(np.arange(src8.shape[1]), 0, src8.shape[0]-1, imeta[i][0], imeta[i][1], imeta[i][2])
+    else:
+        tmp_j, tmp_i = skew_line.offset_curve(np.arange(src8.shape[1]), imeta[i][0], imeta[i][1])
+    res_j, res_i = skew_line.optimize_curve(src8, tmp_j, tmp_i, offset=4, min_window=20)
+    all_curves.append((res_j, res_i))
+```
+# 
 
 # Detect words (MVP #05)

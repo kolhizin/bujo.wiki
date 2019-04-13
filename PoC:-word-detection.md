@@ -6,11 +6,10 @@
 4. Select angle corresponding to maximal variance
 
 ## Implementation
-`
-src2 = skimage.transform.rescale(src, scale=0.05)
-text_angle = transform.get_text_angle(src2)
-src3 = skimage.transform.rotate(skimage.transform.rescale(src, scale=0.1), -90.0-text_angle[0][0], resize=True)
-`
+>src2 = skimage.transform.rescale(src, scale=0.05)
+>text_angle = transform.get_text_angle(src2)
+>src3 = skimage.transform.rotate(skimage.transform.rescale(src, scale=0.1), -90.0-text_angle[0][0], resize=True)
+
 
 # Detect region of interest
 

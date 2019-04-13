@@ -73,6 +73,16 @@ This one was the most challenging, since many tests failed.
    2. Run 0.5-step and recalculate angle (as in Runge-Kutta)
    3. Test whether reached end or continue 
 
+### Third step -- find all curves
+1. Interpolate and extrapolate support curves to cover whole image
+2. Integrate over each curve
+3. Select local maximas above certain threshold being global maxima inside certain window
+4. Recover lines from selected points
+5. Optimize each line by using following algorithm:
+  1. For specified segment test different offsets
+  2. Find local maxima by using gradient ascend -- needed offset
+  3. Split into two halves and repeat
+
 ## Code
 ```
 src8 = filters.local_maxima_v(src7, 1, text_line_delta//2, text_cutoff)*1.0

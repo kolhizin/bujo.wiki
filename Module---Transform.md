@@ -17,5 +17,5 @@ List of (**angle**, **magnitude**, **intervals**)
 
 ### Algorithm
 1. Calculate Radon transform
-2. Calculate variance of transformed image or angle dimension
+2. Calculate variance of transformed image of angle dimension
 3. Select local maximas

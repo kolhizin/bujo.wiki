@@ -114,3 +114,16 @@ extracted_lines = transform.extract_lines_from_image(srcr, src7, all_curves, tex
 ```
 
 # Extract words (MVP #06)
+## Idea
+1. Run stddev-filter on image
+2. Calculate maximum across j-axis (i.e. single stroke shall be enough for word)
+3. Find and filter words based on cutoff value and mean-value
+4. Convert curve and extract image from provided data
+
+## Code
+```
+extracted_words = []
+for (line_img, line_crv, line_off) in extracted_lines:
+    extracted_words.append(transform.extract_words_from_line(line_img, *line_crv, line_off,
+                                                       filter_size=text_line_delta//2))
+```
